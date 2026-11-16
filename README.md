@@ -2,7 +2,7 @@
 
 面向 Codex、Claude Code、WorkBuddy 等支持 Agent Skills 的软件的 iPhone App 设计技能。从产品描述出发，逐步完成页面布局、低保真、视觉方案、AI 整屏效果图和可交互手机原型，并整理供 SwiftUI 开发使用的交接包。各宿主的安装入口和可用工具不同，完整流程需要参考图生图、浏览器操作与看图能力。
 
-当前源码版本：**0.8.0**。默认面向美国市场，界面使用美式英语，设计说明使用对话语言；可以按用户要求调整。公开 Release 与 ZIP 版本以 [Releases](https://github.com/1085995907ljh-hash/iphone-ui/releases) 页面为准。
+当前源码版本：**0.9.0**。默认面向美国市场，界面使用美式英语，设计说明使用对话语言；可以按用户要求调整。公开 Release 与 ZIP 版本以 [Releases](https://github.com/1085995907ljh-hash/iphone-ui/releases) 页面为准。
 
 Codex 快速安装：`npx skills add 1085995907ljh-hash/iphone-ui --skill iphone-ui -g -a codex`。其他软件按下方命令选择目标。WorkBuddy 用户可直接下载 [0.6.0 ZIP 安装包](https://github.com/1085995907ljh-hash/iphone-ui/releases/download/v0.6.0/iphone-ui-0.6.0-workbuddy.zip)，按下方说明导入。安装入口适配不代表已在各软件中完成全流程实测，见 [验证记录](docs/compatibility-validation.md)。
 
@@ -38,6 +38,8 @@ Codex 快速安装：`npx skills add 1085995907ljh-hash/iphone-ui --skill iphone
 6. 固化 Apple 原生流体交互规格：即时反馈、跟手、可打断弹簧、速度交接、惯性、橡皮筋边界和 reduced 设置。
 7. 从确认图提炼设计规范，开发 HTML/CSS/JS 可交互 Demo。
 8. 对照效果图、动作帧和真实交互检查视觉、流程与运动行为，整理开发交接包。
+
+原型完成后，如果用户明确要求原生 iOS，再按需执行：先用 `stitch-swiftui-components` 将确认后的移动 HTML 转成 SwiftUI 结构，再用 `swiftui-expert-skill` 做状态、布局、可访问性、性能、API 和视觉还原审查。这个分支不参与前面的原型设计决策。
 
 默认有三个确认点：低保真布局、视觉方案、高保真效果图。用户可以明确调整流程。已确认阶段和选择记录在项目的 `design/decisions.md`，避免重复确认。
 
@@ -148,6 +150,7 @@ Apple 设计约束贯穿流程。已安装的 `ios-ui-ux-reviewer` 可提供规�
 - [布局与高保真](references/layout-and-hifi.md)：布局、视觉选择和整屏生成要求。
 - [Apple 原生感流体设计](references/apple-fluid-design.md)：高保真原型的动效、材质、排版和无障碍基线。
 - [竞品研究与主题推导](references/visual-research-and-themes.md)：视觉研究、主题假设与三方向比较方法。
+- [SwiftUI 原生交接](references/swiftui-native-handoff.md)：按需的 HTML → SwiftUI 两阶段转换与验收规则。
 - [图片规划](references/imagery.md)：图片用途与素材约束。
 - [iPhone 交互规则](references/iphone-patterns.md)：交互与状态设计。
 - [验收说明](references/review.md)：视觉与流程检查。

@@ -6,6 +6,8 @@
 
 0.8.0 在本地流程中加入竞品研究与主题推导，以及由 Emil Kowalski 的 `apple-design` Skill 提炼的 Apple 原生感流体设计规范。新增 `references/apple-fluid-design.md` 和 `references/visual-research-and-themes.md`；规范覆盖即时反馈、1:1 跟手、可打断弹簧、速度交接、惯性投射、橡皮筋边界、材质层级、排版和 reduced 设置。它是高保真浏览器原型的设计约束，不宣称替代 Apple 官方文档或真实 iOS 设备验证。
 
+0.9.0 加入按需的 SwiftUI 原生交接分支：先读取 `stitch-swiftui-components` 将确认后的移动 HTML 转成 SwiftUI 结构，再读取 `swiftui-expert-skill` 进行状态、布局、API、性能、可访问性和视觉还原审查。新增 `references/swiftui-native-handoff.md`；该分支不参与原型阶段，也不把浏览器验证冒充成真实 iOS 验证。
+
 上游原文件 SHA-256：
 
 - SKILL.md: 116ac740ecd105896fcd56679a7dd430a23061da00e19058abe599c0a548fb3c
