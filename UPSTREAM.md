@@ -4,6 +4,8 @@
 
 复制保留：scripts/build_explorer.py、scripts/shoot.mjs、LICENSE。改编：assets/style-explorer.html（独立品牌、手机视口、独立存储键、去掉原站链接/Logo/外部字体依赖、禁用 Pro 标记）。SKILL.md 与 references 为 iPhone 专用流程重新编写，继承比较工具、截图验证与评审方法。0.3.0 按用户确认调整为低保真布局先行、Image Gen 整屏效果图确认后开发，不再沿用先选风格的顺序。未复制 Pro、上游更新检查、推广脚本或桌面专属参考。
 
+0.8.0 在本地流程中加入竞品研究与主题推导，以及由 Emil Kowalski 的 `apple-design` Skill 提炼的 Apple 原生感流体设计规范。新增 `references/apple-fluid-design.md` 和 `references/visual-research-and-themes.md`；规范覆盖即时反馈、1:1 跟手、可打断弹簧、速度交接、惯性投射、橡皮筋边界、材质层级、排版和 reduced 设置。它是高保真浏览器原型的设计约束，不宣称替代 Apple 官方文档或真实 iOS 设备验证。
+
 上游原文件 SHA-256：
 
 - SKILL.md: 116ac740ecd105896fcd56679a7dd430a23061da00e19058abe599c0a548fb3c
