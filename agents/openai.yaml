@@ -1,4 +1,4 @@
 interface:
-  display_name: "iPhone UI"
-  short_description: "美国 iOS 原型：Apple 原生感高保真与流体交互"
-  default_prompt: "使用 $iphone-ui，为美国市场的 iPhone App 梳理页面与布局，确认低保真后研究竞品并选择主题、配色、材质与动效，再用 Image Gen 逐页生成整屏效果图；整套确认后按 Apple 原生流体原则开发可操作 Demo，验证即时反馈、跟手拖拽、可打断弹簧、速度交接、边界阻力和 reduced 设置。"
+  display_name: "App UI Design"
+  short_description: "移动端原型：从低保真到高保真、交互 Demo 与开发交接"
+  default_prompt: "使用 $appuidesign，为我的移动端产品梳理页面与布局，先完成低保真确认，再结合 Apple iOS 设计指南和目标平台选择视觉方案，用 Image Gen 逐页生成整屏效果图，确认后开发 HTML 交互 Demo，并按需交接 SwiftUI、Android 或小程序实现。"

@@ -99,7 +99,7 @@ html[data-vt=reshape]::view-transition-new(*):only-child{animation:vt-in .3s .08
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:0s!important;animation-duration:0s!important;animation-delay:0s!important}.frame:hover{transform:none}}
 </style></head><body>
 <header class="bar" id="bar" hidden>
- <div class="bar-l"><a class="brand" href="#" data-i18n-title="brandTitle" data-i18n-aria-label="brandLabel"><span class="wm">iPhone UI</span><span id="pro-badge" class="pro-badge">PRO</span></a><span class="sep" aria-hidden="true"></span><span class="proj" id="project"></span></div>
+ <div class="bar-l"><a class="brand" href="#" data-i18n-title="brandTitle" data-i18n-aria-label="brandLabel"><span class="wm">App UI Design</span><span id="pro-badge" class="pro-badge">PRO</span></a><span class="sep" aria-hidden="true"></span><span class="proj" id="project"></span></div>
  <div class="bar-c">
   <div class="seg" role="group" data-i18n-aria-label="layoutLabel"><span class="thumb" aria-hidden="true"></span><button type="button" data-layout="compare" aria-pressed="true" data-i18n="compare"></button><button type="button" data-layout="loupe" aria-pressed="false" data-i18n="loupe"></button></div>
   <div class="seg" role="group" data-i18n-aria-label="viewportLabel"><span class="thumb" aria-hidden="true"></span><button type="button" data-viewport="desktop" aria-pressed="true" data-i18n="desktop"></button><button type="button" data-viewport="mobile" aria-pressed="false" data-i18n="mobile"></button></div>
@@ -126,9 +126,9 @@ const I18N = {
   "zh": {
     "htmlLang": "zh-CN",
     "pageTitle": "风格对比",
-    "projectTitle": "{project} · 风格对比 · iPhone UI{edition}",
-    "brandTitle": "iPhone UI{edition} · local prototype explorer",
-    "brandLabel": "iPhone UI{edition}，打开 local prototype explorer",
+    "projectTitle": "{project} · 风格对比 · App UI Design{edition}",
+    "brandTitle": "App UI Design{edition} · local prototype explorer",
+    "brandLabel": "App UI Design{edition}，打开 local prototype explorer",
     "layoutLabel": "查看方式",
     "compare": "并排",
     "loupe": "单张",
@@ -170,9 +170,9 @@ const I18N = {
   "en": {
     "htmlLang": "en",
     "pageTitle": "Style comparison",
-    "projectTitle": "{project} · Style comparison · iPhone UI{edition}",
-    "brandTitle": "iPhone UI{edition} · local prototype explorer",
-    "brandLabel": "iPhone UI{edition} — visit local prototype explorer",
+    "projectTitle": "{project} · Style comparison · App UI Design{edition}",
+    "brandTitle": "App UI Design{edition} · local prototype explorer",
+    "brandLabel": "App UI Design{edition} — visit local prototype explorer",
     "layoutLabel": "View mode",
     "compare": "Compare",
     "loupe": "Single",
@@ -226,7 +226,7 @@ function t(key, values={}) {
  ['aria-label','title','placeholder'].forEach(attr=>$$(`[data-i18n-${attr}]`).forEach(n=>n.setAttribute(attr,t(n.getAttribute(`data-i18n-${attr}`)))));
  $('#pro-badge').hidden=!IS_PRO;
  if(!DATA?.candidates?.length){$('#empty').hidden=false;return;}
- const C=DATA.candidates,SIZES={desktop:{w:390,h:844},mobile:{w:375,h:667}},KEY=`iphone-ui:${DATA.fingerprint||DATA.project}`;
+ const C=DATA.candidates,SIZES={desktop:{w:390,h:844},mobile:{w:375,h:667}},KEY=`appuidesign:${DATA.fingerprint||DATA.project}`;
  const byId=Object.fromEntries(C.map(c=>[c.id,c])),DIRS=C.filter(c=>!c.baseline),no=c=>c.baseline?t('baseline'):String(DIRS.indexOf(c)+1).padStart(2,'0'),vtName=c=>`stage-${C.indexOf(c)}`;
  const root=document.documentElement,calm=matchMedia('(prefers-reduced-motion: reduce)'),narrow=()=>matchMedia('(max-width:760px)').matches;
  const ease=n=>getComputedStyle(root).getPropertyValue(`--${n}`).trim()||'ease-out';

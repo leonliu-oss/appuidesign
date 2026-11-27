@@ -13,11 +13,23 @@ ROOT = Path(__file__).resolve().parent.parent
 FILES = ("SKILL.md", "README.md", "LICENSE", "UPSTREAM.md")
 DIRECTORIES = ("agents", "references", "scripts", "assets", "docs")
 IGNORED = {"__pycache__", "node_modules", "dist"}
+BINARY_SUFFIXES = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".bmp", ".ico", ".pdf", ".zip", ".mov", ".mp4", ".m4a"}
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, default=ROOT / "dist")
+    target_group = parser.add_mutually_exclusive_group()
+    target_group.add_argument(
+        "--skillhub",
+        action="store_true",
+        help="create a SkillHub-safe archive without binary assets or the examples directory",
+    )
+    target_group.add_argument(
+        "--alipay",
+        action="store_true",
+        help="create an Alipay SkillPay archive with text assets, at most 512 KB per file and 3 MB total",
+    )
     args = parser.parse_args()
     version = re.search(r'^  version: "(\d+\.\d+\.\d+)"$',
                         (ROOT / "SKILL.md").read_text(), re.MULTILINE)
@@ -32,6 +44,12 @@ def main():
             parts = path.relative_to(ROOT).parts
             if any(part.startswith(".") or part in IGNORED for part in parts):
                 continue
+            relative = path.relative_to(ROOT)
+            if (args.skillhub or args.alipay) and (
+                relative.is_relative_to(Path("assets/examples"))
+                or path.suffix.lower() in BINARY_SUFFIXES
+            ):
+                continue
             if path.is_symlink():
                 parser.error(f"Symlinks are not packaged: {path}")
             if path.is_file() and path.suffix not in {".pyc", ".pyo"}:
@@ -40,18 +58,37 @@ def main():
         parser.error("Required source files must be regular files")
     payload = [(path.relative_to(ROOT).as_posix(), path.read_bytes())
                for path in sorted(sources)]
+    if args.alipay:
+        for relative, data in payload:
+            try:
+                data.decode("utf-8")
+            except UnicodeDecodeError:
+                parser.error(f"Alipay package requires text resources: {relative}")
+            if b"\x00" in data:
+                parser.error(f"Binary resource in Alipay package: {relative}")
+            if len(data) > 512_000:
+                parser.error(f"Alipay file exceeds 512 KB: {relative}")
+        if sum(len(data) for _, data in payload) > 3_000_000:
+            parser.error("Alipay package exceeds 3 MB of source content")
+        if sum(Path(relative).name.lower() == "skill.md" for relative, _ in payload) > 200:
+            parser.error("Alipay package contains more than 200 SKILL.md files")
     out = args.out.resolve()
     # Keep output out of source resource trees so later builds cannot include it.
     if out == ROOT or any(out.is_relative_to(ROOT / name) for name in DIRECTORIES):
         parser.error("Output must be outside skill resource directories")
-    names = {f"iphone-ui-{version[1]}-workbuddy.zip": "",
-             f"iphone-ui-{version[1]}.zip": "iphone-ui/"}
+    if args.alipay:
+        names = {f"appuidesign-{version[1]}-alipay.zip": "appuidesign/"}
+    elif args.skillhub:
+        names = {f"appuidesign-{version[1]}-skillhub.zip": "appuidesign/"}
+    else:
+        names = {f"appuidesign-{version[1]}-workbuddy.zip": "",
+                 f"appuidesign-{version[1]}.zip": "appuidesign/"}
     targets = [out / name for name in (*names, "SHA256SUMS")]
     if any(path.exists() for path in targets):
         parser.error("Output already exists; use a new output directory")
     out.mkdir(parents=True, exist_ok=True)
     # Finish both archives before placing them in the output directory.
-    with tempfile.TemporaryDirectory(prefix="iphone-ui-package-") as scratch:
+    with tempfile.TemporaryDirectory(prefix="appuidesign-package-") as scratch:
         staged = Path(scratch)
         sums = []
         for name, prefix in names.items():
